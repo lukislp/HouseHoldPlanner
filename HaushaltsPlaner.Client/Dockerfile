@@ -19,6 +19,10 @@ FROM nginxinc/nginx-unprivileged:alpine@sha256:b54ac358b83fc6c965793fd271839b4ea
 # The base image already ends on USER 101; switch back to root for the copy steps only, because
 # /usr/share/nginx/html is root-owned and the appsettings.json below is written into it.
 USER root
+# The upstream alpine tag has not been rebuilt since the brotli fix, so pull the patched
+# package directly (CVE-2026-111497, critical, fixed in brotli-libs 1.2.1-r0). Drop this line
+# once a newer base digest ships it.
+RUN apk upgrade --no-cache brotli-libs
 COPY --from=build /app/publish/wwwroot /usr/share/nginx/html
 # The site config keeps the base image's own nginx:nginx ownership: the entrypoint script
 # 10-listen-on-ipv6-by-default.sh appends the IPv6 listener to it at container start and logs
