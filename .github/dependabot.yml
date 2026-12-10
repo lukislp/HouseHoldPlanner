@@ -61,6 +61,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "Microsoft.SourceLink.*"
         update-types: ["version-update:semver-major"]
+      # Pinned directly in the server since 10.0.16 (CVE-2026-128145); moves with the .NET line.
+      - dependency-name: "Microsoft.Bcl.*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "fix(deps)"
     reviewers:
