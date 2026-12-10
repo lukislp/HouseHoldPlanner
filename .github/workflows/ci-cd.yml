@@ -125,7 +125,7 @@ jobs:
   # never leaves an orphaned, un-tagged GHCR image behind.
   docker-build-push:
     needs: [get-version, release]
-    if: github.event_name == 'push' && needs.get-version.outputs.released == 'true'
+    if: github.event_name == 'push' && needs.release.outputs.released == 'true'
     strategy:
       fail-fast: true
       matrix:
